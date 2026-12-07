@@ -4,6 +4,8 @@ WORKDIR /app
 
 # Install dependencies
 COPY package.json package-lock.json ./
+# CPU-only: skip the CUDA download, which fails in CI
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 RUN npm ci
 
 # Copy source
